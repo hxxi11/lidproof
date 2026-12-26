@@ -3,7 +3,7 @@
 Replace `LINK` with the repository address.
 
 **TikTok**
-You shut your MacBook. Your AI agent stopped at 73%. Lidproof keeps it running with the lid closed, then lets your Mac sleep. Free on GitHub, link in bio.
+Never shut your MacBook while AI is coding. Unless you have Lidproof. It keeps your agent running with the lid closed, then lets your Mac sleep. Free on GitHub, link in bio.
 #claudecode #coding #developer #macbook #buildinpublic
 
 **Instagram Reels**

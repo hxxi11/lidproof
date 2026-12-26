@@ -156,7 +156,7 @@ function setTimeline(tl) {
 const at = (id, prefix, n = 0) => TL[id].words.filter(w => w.w.toLowerCase().startsWith(prefix))[n].s;
 function cues() {
   return { slam: .42, pain: TL.pain.start - .25, sleep: at('pain', 'mac') - .1, pizza: TL.pizza.start - .22, pz: at('pizza', 'pizza'), fix: TL.fix.start - .22, shut: at('fix', 'lid', 1),
-    safe: TL.safe.start - .22, done: at('safe', 'done'), nap: at('safe', 'goes'), low: at('safe', 'low'), hot: at('safe', 'too'), cta: TL.cta.start - .22, final: TL.duration - .42, end: TL.duration };
+    safe: TL.safe.start - .22, done: at('safe', 'done'), nap: at('safe', 'goes'), low: at('safe', 'battery'), hot: at('safe', 'hot'), cta: TL.cta.start - .22, final: TL.duration - .42, end: TL.duration };
 }
 function captions(t) {
   const c = chunks.find(c => t >= c.s && t < c.e), el = $('cap');
@@ -192,7 +192,7 @@ function draw(t) {
     const up = ramp(t, c.slam + .16, c.pain + .2);
     if (up > 0) { ghost.g.visible = true; ghost.pose({ t, dead: true, wave: 0 }); const k = pop(up * 3); ghost.g.scale.multiplyScalar(k * 1.35); ghost.g.position.set(.14 * Math.sin(t * 4.2), .15 + up * .75, .5); ghost.g.rotation.z = .13 * Math.sin(t * 3.4); }
     const words = TL.hook.words.map(w => w.w), hot = i => t >= TL.hook.words[i].s && t < TL.hook.words[i].e;
-    $('head').innerHTML = words.map((w, i) => `<span style="color:${i === 2 ? '#ffd23c' : '#fff'};display:inline-block;transform:scale(${hot(i) ? 1.07 : 1})">${w}</span>`).join(' ');
+    $('head').innerHTML = '<div style="font-size:110px">' + words.map((w, i) => `<span style="color:${i === 0 ? '#ffd23c' : '#fff'};display:inline-block;transform:scale(${hot(i) ? 1.07 : 1})">${w}</span>`).join(' ') + '</div>';
   } else if (t < c.pizza) {                             // 2. stuck at 73%
     const asleep = t > c.sleep; bg(asleep ? '#2a2338' : '#ff8a5c');
     const p = smooth(ramp(t, c.pain, c.pizza)); lid(1);
