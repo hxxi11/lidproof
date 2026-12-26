@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/test-cli.sh
+      - run: swift test
+      - run: UNIVERSAL=1 ./scripts/build-app.sh
+      - name: Run setup, toggle the setting and launch the app
+        run: |
+          sudo sh -c "$(build/Lidproof.app/Contents/MacOS/Lidproof --print-setup-script)"
+          sudo cat /etc/sudoers.d/lidproof
+          sudo -n /usr/bin/pmset -a disablesleep 1
+          sudo -n /usr/bin/pmset -a disablesleep 0
+          open build/Lidproof.app && sleep 8 && pgrep -x Lidproof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lidproof
+          path: build/Lidproof.zip

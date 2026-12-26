@@ -1,0 +1,50 @@
+#!/bin/sh
+# Tells the Lidproof app when an agent is working.
+#   lidproof run <command...>   stay awake until the command exits
+#   lidproof busy|idle <name>   mark work as started or finished
+#   lidproof hook               read a Claude Code hook event on stdin
+dir="${LIDPROOF_HOME:-${HOME:?}/.lidproof}/busy"
+
+clean() { printf '%s' "$1" | tr -cd 'A-Za-z0-9_-' | cut -c1-80; }
+busy() { mkdir -p "$dir" && touch "$dir/$1"; }
+idle() { rm -f "${dir:?}/${1:?}"; }
+
+case "$1" in
+hook)
+  input=$(cat | tr '\n' ' ')
+  # Quotes inside JSON strings are escaped, so prompt text can't match these patterns.
+  field() { printf '%s' "$input" | sed -n 's/^\(.*[{,[:space:]]\)*"'"$1"'"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\2/p'; }
+  id=$(clean "$(field session_id)")
+  [ -n "$id" ] || exit 0
+  case "$(field hook_event_name)" in
+  SessionEnd) idle "claude-$id" ;;
+  Stop)
+    # Claude has replied but may still have background tasks running.
+    if printf '%s' "$input" | tr -d '[:space:]' | grep -q '"background_tasks":\[[^]]'; then
+      busy "claude-$id"
+    else
+      idle "claude-$id"
+    fi ;;
+  *) busy "claude-$id" ;;
+  esac
+  exit 0 ;;
+busy | idle)
+  name=$(clean "$2")
+  [ -n "$name" ] || { echo "usage: lidproof $1 <name>" >&2; exit 2; }
+  "$1" "$name" ;;
+run)
+  shift
+  [ $# -gt 0 ] || { echo "usage: lidproof run <command...>" >&2; exit 2; }
+  me=$$
+  busy "run-$me"
+  (while sleep 30 && kill -0 "$me" 2>/dev/null; do busy "run-$me"; done) </dev/null >/dev/null 2>&1 &
+  beat=$!
+  trap 'kill "$beat" 2>/dev/null; idle "run-$me"' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM HUP
+  "$@"
+  exit $? ;;
+*)
+  sed -n '2,5s/^# \{0,1\}//p' "$0"
+  exit 2 ;;
+esac

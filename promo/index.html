@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/archivo-black/latin-400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/latin-700.css">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Archivo Black";position:relative}
+canvas#c{position:absolute;inset:0}
+.o{position:absolute;left:0;right:0;text-align:center;will-change:transform}
+#head{top:215px;font-size:138px;line-height:.95;letter-spacing:-5px;color:#fff;padding:0 60px}
+#cap{top:1390px;font-size:88px;line-height:1.08;letter-spacing:-2px;color:#fff;padding:0 150px 0 110px}
+#cap span{display:inline-block;margin:0 10px;paint-order:stroke;-webkit-text-stroke:18px #16121f}
+#pill{top:250px;display:flex;justify-content:center}
+#pill>div{background:#fff;color:#16121f;border-radius:34px;padding:26px 44px;font-size:42px;letter-spacing:-1px;display:flex;gap:22px;align-items:center}
+#pill svg{width:44px;height:54px}
+#count{top:390px;color:#fff;font:700 150px "JetBrains Mono";letter-spacing:-8px}
+#count small{display:block;font-size:44px;letter-spacing:-1px;margin-top:4px}
+#name{top:240px;font-size:176px;letter-spacing:-9px;color:#16121f}
+#sub{top:445px;font-size:56px;letter-spacing:-1px;color:#16121f}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="o" id="head"></div><div class="o" id="pill"><div><svg viewBox="0 0 44 54"><path d="M27 0 4 31h14l-4 23 26-33H25z" fill="#16121f"/></svg><span></span></div></div>
+<div class="o" id="count"></div><div class="o" id="name">Lidproof</div><div class="o" id="sub">Free and open source on GitHub</div>
+<div class="o" id="cap"></div>
+<script src="out/bundle.js"></script>

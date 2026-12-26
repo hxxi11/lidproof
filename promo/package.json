@@ -1,0 +1,1 @@
+{"name":"lidproof-promo","private":true,"type":"module","dependencies":{"@fontsource/archivo-black":"^6.0.0","@fontsource/jetbrains-mono":"^6.0.0","esbuild":"^0.28.2","three":"^0.188.0"}}
