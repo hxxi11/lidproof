@@ -8,7 +8,7 @@ Lidproof is a small, free menu bar app for macOS 13 and later. It has no depende
 
 ## Install
 
-1. Download `Lidproof.zip` from this repository's **Releases** page, unzip it and move Lidproof to Applications.
+1. Download `Lidproof.zip` from the [latest release](https://github.com/hxxi11/lidproof/releases/latest), unzip it and move Lidproof to Applications.
 2. Open it. The app isn't notarized by Apple, so macOS blocks it the first time. Go to **System Settings > Privacy & Security** and choose **Open Anyway**.
 3. Enter your password once when asked. [Why it needs this](#why-it-asks-for-your-password).
 4. If you use Claude Code, choose **Connect**.
