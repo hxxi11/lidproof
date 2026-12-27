@@ -11,6 +11,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: swift test
       - run: UNIVERSAL=1 VERSION="${GITHUB_REF_NAME#v}" ./scripts/build-app.sh
-      - run: gh release create "$GITHUB_REF_NAME" build/Lidproof.zip --generate-notes
+      # The release already exists when the tag was made by publishing it on github.com.
+      - run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" build/Lidproof.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" build/Lidproof.zip --generate-notes
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
